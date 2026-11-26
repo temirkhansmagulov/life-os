@@ -5,29 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Life OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm control room — work tool, finding first, no props.
    IDEA: an instrument panel for one life: gauges on top, "next moves" as the flight checklist.
    PICTURE: the Today board itself — next-moves list beside a column of live gauges.
-   COLOUR and TYPE: deep sea ground in both themes, sky for on-track, signal pink for attention; Hanken Grotesk.
+   COLOUR and TYPE: SigmaTau brand — black on white (white on black at night), one sharp red for attention and primary actions; Poppins.
    LAYOUT: sticky top bar + tabs; Today = moves | gauges, then quick check-in cards; other tabs = add form + list. */
-:root{color-scheme:dark;--bg:#0a2540;--pan:#0f2f52;--pan2:#143a63;--line:#21507f;--ink:#ffffff;--dim:#a9c4de;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#8fd3ff}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--pan:light-dark(#f7f7f7,#171717);--pan2:light-dark(#ececec,#242424);--line:light-dark(#e2e2e2,#2f2f2f);--ink:light-dark(#111111,#f4f4f4);--dim:light-dark(#5e5e5e,#a6a6a6);--sky:light-dark(#111111,#f4f4f4);--on:light-dark(#ffffff,#111111);--pink:light-dark(#d7262f,#ff4b53);--red:#d7262f;--inp:light-dark(#ffffff,#101010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Poppins",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:14px max(4vw,16px) 6px}
-.top h1{margin:0;font-weight:300;font-size:30px;line-height:1.05;letter-spacing:-.5px}
+.top h1{margin:0;font-weight:600;font-size:30px;line-height:1.05;letter-spacing:-.5px}.top h1 em{font-style:normal;color:var(--red)}
 .top .date{color:var(--dim)}
 .top .st{margin-left:auto;font-size:13px;color:var(--dim)}
 nav{display:flex;gap:4px;overflow-x:auto;padding:4px max(4vw,16px) 10px;scrollbar-width:none}
 nav a{flex:none;color:var(--dim);text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:500}
-nav a.on{background:var(--sky);color:#0a2540}
+nav a.on{background:var(--sky);color:var(--on)}
 main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 60px}
-h2{font-weight:400;font-size:24px;margin:0 0 12px;line-height:1.15}
+h2{font-weight:600;font-size:24px;margin:0 0 12px;line-height:1.15}
 h3{font-size:16px;font-weight:600;margin:0 0 10px}
 .muted{color:var(--dim)}.small{font-size:13px}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
@@ -37,12 +38,12 @@ h3{font-size:16px;font-weight:600;margin:0 0 10px}
 .moves li{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
 .moves li:first-child{border-top:0}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--sky)}
-.dot.hot{background:var(--pink);box-shadow:0 0 0 4px rgba(255,92,138,.18)}
+.dot.hot{background:var(--pink);box-shadow:0 0 0 4px rgba(215,38,47,.18)}
 .moves .t{flex:1}
 .moves .t b{font-weight:600}
 .moves .t span{display:block;font-size:13px;color:var(--dim)}
 .btn{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;white-space:nowrap}
-.btn.pri{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+.btn.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
 .btn.x{background:none;border:0;color:var(--dim);padding:6px 10px}
 .btn.x:hover{color:var(--pink)}
 .gauges{display:grid;gap:12px}
@@ -54,13 +55,13 @@ h3{font-size:16px;font-weight:600;margin:0 0 10px}
 .g.bad .bar i{background:var(--pink)}.g.bad .val{color:var(--pink)}
 .chk{display:flex;flex-wrap:wrap;gap:8px}
 .pill{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
-.pill.on{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+.pill.on{background:var(--sky);color:var(--on);border-color:var(--sky);font-weight:600}
 .pill .n{font-size:12px;opacity:.75}
 form.add{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:16px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--dim);flex:1 1 140px}
 label.f.wide{flex:3 1 240px}
-input,select,textarea{background:#0b2a49;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;width:100%}
-input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--sky);flex:none}
+input,select,textarea{background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px;width:100%}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none}
 .list{display:flex;flex-direction:column}
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .row .main{flex:1 1 220px}
@@ -72,7 +73,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--sky)
 .tag.hot{border-color:var(--pink);color:var(--pink)}
 .prog{height:8px;border-radius:4px;background:var(--pan2);overflow:hidden;margin-top:6px;position:relative}
 .prog i{display:block;height:100%;background:var(--sky)}
-.prog s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.7}
+.prog s{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--red)}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .hgrid{display:grid;grid-template-columns:minmax(120px,1.3fr) repeat(14,minmax(18px,1fr)) auto;gap:4px;align-items:center}
 .hgrid .c{aspect-ratio:1;border-radius:5px;background:var(--pan2);border:0;padding:0;min-height:18px}
@@ -85,7 +86,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--sky)
 .bars .tl{position:absolute;left:0;right:0;border-top:1px dashed var(--ink);opacity:.5;background:none;height:0}
 .bl{display:flex;gap:4px;font-size:11px;color:var(--dim)}.bl span{flex:1;text-align:center}
 .empty{color:var(--dim);padding:14px 0}
-.ov{position:fixed;inset:0;background:rgba(4,16,30,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 .ov.on{display:flex}
 .dlg{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}
 .dlg form{display:grid;gap:10px}
@@ -99,7 +100,7 @@ textarea{min-height:140px;font-size:13px}
 </head>
 <body>
 <header>
-  <div class="top"><h1>Life OS</h1><span class="date" id="today"></span><span class="st" id="st">Loading…</span></div>
+  <div class="top"><h1>Life <em>OS</em></h1><span class="date" id="today"></span><span class="st" id="st">Loading…</span></div>
   <nav id="nav"></nav>
 </header>
 <main id="app"></main>
@@ -220,8 +221,8 @@ function vToday(){const t=T(),M=moves(),od=open().filter(x=>x.due&&x.due<=t).len
  ${gauge('Active learning',la+' item'+(la===1?'':'s'),Math.min(100,la*25),la>4)}
  ${la>4?'<p class="small muted" style="margin:0">More than 4 things in progress usually means none finish. Pause some.</p>':''}</section></div>
  <div class="grid">
- <section class="card"><h3>Habits today</h3>${S.habits.length?`<div class="chk">${S.habits.map(h=>`<button class="pill${(h.log||{})[t]?' on':''}" data-act="habit" data-id="${esc(h.id)}">${esc(h.name)} <span class="n">${streak(h)}d</span></button>`).join('')}</div>`:`<p class="empty">No habits yet. <a href="#habits" style="color:var(--sky)">Add a few</a>. Start with 3, not 10.</p>`}</section>
- <section class="card"><h3>Meds & supplements</h3>${S.meds.length?`<div class="chk">${S.meds.flatMap(m=>medSlots(m).map(sl=>`<button class="pill${medTaken(m,sl)?' on':''}" data-act="med" data-id="${esc(m.id+'|'+sl)}">${esc(m.name)} <span class="n">${esc(sl)}</span></button>`)).join('')}</div>`:`<p class="empty">Nothing tracked. <a href="#health" style="color:var(--sky)">Add in Health</a>.</p>`}</section>
+ <section class="card"><h3>Habits today</h3>${S.habits.length?`<div class="chk">${S.habits.map(h=>`<button class="pill${(h.log||{})[t]?' on':''}" data-act="habit" data-id="${esc(h.id)}">${esc(h.name)} <span class="n">${streak(h)}d</span></button>`).join('')}</div>`:`<p class="empty">No habits yet. <a href="#habits" style="color:var(--red)">Add a few</a>. Start with 3, not 10.</p>`}</section>
+ <section class="card"><h3>Meds & supplements</h3>${S.meds.length?`<div class="chk">${S.meds.flatMap(m=>medSlots(m).map(sl=>`<button class="pill${medTaken(m,sl)?' on':''}" data-act="med" data-id="${esc(m.id+'|'+sl)}">${esc(m.name)} <span class="n">${esc(sl)}</span></button>`)).join('')}</div>`:`<p class="empty">Nothing tracked. <a href="#health" style="color:var(--red)">Add in Health</a>.</p>`}</section>
  <section class="card" id="sleep"><h3>Quick log</h3>${addForm('sleep','Log sleep',['date','hours','q'])}${addForm('sport','Log training',['type','min'])}</section>
  <section class="card"><h3>Tasks due soon</h3>${taskRows(open().filter(x=>x.due).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,6),1)||'<p class="empty">No dated tasks.</p>'}</section>
  </div>`}
@@ -237,7 +238,7 @@ function vHabits(){const days=[...Array(14)].map((_,i)=>addD(T(),i-13));const pr
  ${S.habits.length?`<div class="hgrid"><span></span>${days.map((d,i)=>`<span class="d${i<7?' o':''}">${new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'narrow'})}<br>${+d.slice(8)}</span>`).join('')}<span class="d">Week</span>
  ${S.habits.map(h=>`<span class="nm" data-edit-open="habits|${esc(h.id)}" title="${esc(h.name)}">${esc(h.name)}</span>${days.map((d,i)=>`<button class="c${(h.log||{})[d]?' on':''}${i<7?' o':''}" data-hday="${esc(h.id)}|${d}" aria-label="${esc(h.name)} ${d}"></button>`).join('')}<span class="small" style="white-space:nowrap">${habitWeek(h)}/${esc(h.per||7)} · ${streak(h)}d</span>`).join('')}</div>`:'<p class="empty">Add 2–3 habits you actually want. Tap a square to fill in a past day.</p>'}</section>`}
 function vGoals(){return `<section class="card"><h2>Goals</h2>${addForm('goals','Add goal')}
- <p class="note">Set a start date, a deadline and a number. The white tick on each bar is where you should be by now. A goal without a next task is a wish, so add one in Tasks with the same area.</p>
+ <p class="note">Set a start date, a deadline and a number. The red tick on each bar is where you should be by now. A goal without a next task is a wish, so add one in Tasks with the same area.</p>
  <div class="list">${S.goals.map(g=>{const p=goalPct(g),pc=goalPace(g),nt=open().filter(x=>x.area&&x.area===g.area).length,d=g.deadline?diff(g.deadline,T()):null;
  return `<div class="row"><div class="main"><div class="ti" data-edit-open="goals|${esc(g.id)}">${esc(g.title)}</div><div class="meta">${g.area?`<span>${esc(g.area)}</span>`:''}${p!=null?`<span>${esc(g.cur)} / ${esc(g.target)} ${esc(g.unit||'')}</span>`:'<span>No metric yet</span>'}${d!=null?`<span class="${d<0?'tag hot':''}">${d<0?'Past deadline':d+' days left'}</span>`:''}<span>${nt} open task${nt===1?'':'s'} in area</span>${g.why?`<span>${esc(g.why)}</span>`:''}</div>
  <div class="prog"><i style="width:${p||0}%"></i>${pc!=null?`<s style="left:${pc}%"></s>`:''}</div></div>${p!=null?`<button class="btn" data-gstep="${esc(g.id)}|-1">−</button><button class="btn" data-gstep="${esc(g.id)}|1">+</button>`:''}</div>`}).join('')||'<p class="empty">No goals yet.</p>'}</div></section>`}
