@@ -2,8 +2,6 @@
 
 A single-page personal dashboard for running your life from one screen: tasks, habits, goals, books and courses, sleep, training, medicines and supplements, and family and friends.
 
-**Live:** https://temirkhansmagulov.github.io/LifeOS/
-
 ## Idea
 
 Most life dashboards fail because logging becomes a second job. Life OS is built around a **2-minute daily check-in** and a **15-minute weekly review**. The dashboard decides what matters for you: the *Today* screen ranks what needs attention right now.
@@ -21,7 +19,7 @@ Most life dashboards fail because logging becomes a second job. Life OS is built
 
 ## Storage
 
-- On the GitHub Pages version, data is saved in your browser's `localStorage`, on that device only. Use **Settings & data → Copy all data** to back it up or move it to another device.
+- When opened as a plain HTML file (or self-hosted), data is saved in your browser's `localStorage`, on that device only. Use **Settings & data → Copy all data** to back it up or move it to another device.
 - When hosted as a Claude artifact, the page uses Claude's artifact database (`claude.use("db")`) and syncs privately across devices.
 
 ## Run locally
