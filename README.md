@@ -1,32 +1,55 @@
 # Life OS
 
-A single-page personal dashboard for running your life from one screen: tasks, habits, goals, books and courses, sleep, training, medicines and supplements, and family and friends.
+A single-page personal dashboard for running your life from one place: tasks and projects, habits, money, health, books, life goals, promises and debts, family help, events, goals and a weekly review.
 
-## Idea
+## How data works (v2)
 
-Most life dashboards fail because logging becomes a second job. Life OS is built around a **2-minute daily check-in** and a **15-minute weekly review**. The dashboard decides what matters for you: the *Today* screen ranks what needs attention right now.
+Your data lives in **one JSON file on your device**, never in this repo.
 
-## Features
+1. **Open** the page. It asks you to import your database file (`lifeos-YYYY-MM-DD.json`). You can also try the sample data, start empty, or recover an unsaved session.
+2. **Work** as usual. The header shows *Unsaved changes* until you export.
+3. **Finish session** exports the file. Closing the tab with unsaved changes triggers the browser's "Leave site?" warning. On a computer, Ctrl/Cmd+S also exports.
 
-- **Today**: a ranked "next moves" list (overdue tasks, habits at risk this week, missed doses, people you're overdue to contact, upcoming birthdays, goals behind pace, sleep debt) with one-tap actions, plus 8 vital indicators.
-- **Tasks**: priority (P1–P3), area, due date, filters.
-- **Habits**: weekly target, 14-day grid, streaks, quick-add presets.
-- **Goals**: current / target metric, deadline, pace marker showing where you should be by now.
-- **Learning**: books, courses and skills with progress and deadlines.
-- **Health**: sleep log with a 14-day chart, training minutes per week, meds and supplements with 7-day adherence.
-- **People**: how often to stay in touch with each person, last contact, birthdays.
-- **Backup**: copy all data as JSON and import it back.
+A recovery copy is kept in the browser's `localStorage` (on that device only) until you export, in case a tab closes early.
 
-## Storage
+> Never commit your exported `lifeos-*.json` files. This repo is public. `.gitignore` excludes them.
 
-- When opened as a plain HTML file (or self-hosted), data is saved in your browser's `localStorage`, on that device only. Use **Settings & data → Copy all data** to back it up or move it to another device.
-- When hosted as a Claude artifact, the page uses Claude's artifact database (`claude.use("db")`) and syncs privately across devices.
+## Sections
+
+- **Today**: date, habit ring, overdue/due tasks, today's habits, promises due this week, quick capture to the inbox
+- **Inbox**: capture fast, turn items into tasks later
+- **Tasks & projects**: area filters, active vs someday projects, tasks grouped by due date
+- **Habits**: 7-day grid, streaks, weekly target
+- **Money**: monthly income, expenses and net, spending by category
+- **Health**: sleep, exercise and nutrition notes over 14 days
+- **Books**: reading now, want to read, finished
+- **Lists**: wishlist, life goals (things to do once in life), promises & debts, family help, events
+- **Goals**: quarterly targets with progress
+- **Weekly review**: checklist, wins, lessons, top 3 for next week
+- **Data & file**: export/import, currency, areas, file format
+
+## File format (schema v1)
+
+One JSON object:
+
+```json
+{
+  "app": "lifeos",
+  "schemaVersion": 1,
+  "settings": { "currency": "KZT" },
+  "areas": [{ "id": "ar1", "name": "Spiritual practice" }],
+  "tasks": [{ "id": "t1", "title": "…", "areaId": "ar1", "projectId": "", "due": "2026-12-01", "priority": "normal", "done": false }],
+  "habits": [{ "id": "h1", "name": "…", "areaId": "ar1", "target": 7, "log": { "2026-11-27": 1 } }],
+  "transactions": [{ "id": "x1", "date": "2026-11-27", "type": "expense", "amount": 3500, "category": "Transport" }]
+}
+```
+
+Other lists: `inbox`, `projects`, `metrics`, `books`, `wishlist`, `bucket`, `promises`, `family`, `events`, `goals`, `reviews`. Every record has an `id`; missing lists are created empty on import; unknown fields are kept.
+
+## Accounts / database later
+
+All reading and writing goes through the `Store` adapter in `index.html`. To add accounts or a backend, replace `Store` with API calls; the views don't change.
 
 ## Run locally
 
-It's one HTML file with no build step: open `index.html` in a browser.
-
-## The routine
-
-- **Daily (2 min):** tick habits and meds, log last night's sleep, check off tasks.
-- **Sunday (15 min):** clear overdue tasks, update goal numbers, give 3 P1 tasks dates for the week, pick who to call.
+One HTML file, no build step: open `index.html` in a browser.
